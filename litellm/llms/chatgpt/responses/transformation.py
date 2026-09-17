@@ -149,6 +149,7 @@ class ChatGPTResponsesAPIConfig(OpenAIResponsesAPIConfig):
             include.append("reasoning.encrypted_content")
         request["include"] = include
         request["input"] = self._normalize_function_call_item_ids(request.get("input"))
+        request.pop("previous_response_id", None)
 
         allowed_keys: Final = {
             "model",
@@ -161,7 +162,6 @@ class ChatGPTResponsesAPIConfig(OpenAIResponsesAPIConfig):
             "tool_choice",
             "parallel_tool_calls",
             "reasoning",
-            "previous_response_id",
             "truncation",
             "text",
             "max_output_tokens",
