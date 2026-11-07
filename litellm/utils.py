@@ -12224,6 +12224,12 @@ class ProviderConfigManager:
             from litellm.llms.cloudflare.image_generation import CloudflareImageGenerationConfig
 
             return CloudflareImageGenerationConfig()
+        elif LlmProviders.CHATGPT == provider:
+            from litellm.llms.chatgpt.image_generation import (
+                get_chatgpt_image_generation_config,
+            )
+
+            return get_chatgpt_image_generation_config(model)
         return None
 
     @staticmethod
@@ -12495,6 +12501,12 @@ class ProviderConfigManager:
             )
 
             return TencentImageEditConfig() if is_tokenhub_image_model(model) else None
+        elif LlmProviders.CHATGPT == provider:
+            from litellm.llms.chatgpt.image_edit import (
+                get_chatgpt_image_edit_config,
+            )
+
+            return get_chatgpt_image_edit_config(model)
         return None
 
     @staticmethod
