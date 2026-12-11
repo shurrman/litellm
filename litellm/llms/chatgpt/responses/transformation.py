@@ -1,6 +1,6 @@
 import hashlib
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Final, cast
+from typing import TYPE_CHECKING, Any, Final, cast
 
 import httpx
 from openai.types.responses.response_input_param import ResponseInputItemParam
