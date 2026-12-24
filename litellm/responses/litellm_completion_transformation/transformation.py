@@ -2981,10 +2981,12 @@ class LiteLLMCompletionResponsesConfig:
         ChatCompletionToolMessage is used to indicate the output from a tool call
         """
         call_id: Final = tool_call_output.get("call_id")
-        # If call_id is missing or empty, skip this message
-        # Empty call_id means we can't create a valid tool message
+        # Without a call_id this cannot be a tool message. Codex hands a task over between sessions as such an
+        # item (no call_id, no paired call), so keep its text as a user turn instead of dropping it. A made-up
+        # call_id would only trade this for a tool_result without a tool_use.
         if not call_id:
-            return []
+            handed_over: Final = tool_output_to_chat_content(tool_call_output.get("output"))
+            return [ChatCompletionUserMessage(role="user", content=handed_over)] if handed_over else []
 
         tool_content: Final = tool_output_to_chat_content(
             tool_call_output.get("output"), keep_tool_references=keep_tool_references
